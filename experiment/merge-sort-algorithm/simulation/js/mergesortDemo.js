@@ -16,11 +16,37 @@ comments = {
   av_c12: "Finished merging",
 };
 
-commentsQueue = [];
+// One observation per JSAV step: stepComments[k] is shown when the
+// animation is at step k. Messages follow JSAV's own step counter, so they
+// stay in step with the picture even if Next is clicked during an animation.
+var stepComments = [];
+var pendingComment = "";
+var currentStepIndex = 0;
 
 const displayComment = function (str) {
   $("#ins").html(str);
 };
+
+// Add text to the message of the step that is being recorded
+function addComment(text) {
+  if (pendingComment && !/[.!?]$/.test(pendingComment)) {
+    pendingComment += ".";
+  }
+  pendingComment = pendingComment ? pendingComment + " " + text : text;
+}
+
+// True when the animation is at its last step (or nothing is set up)
+function mergeSortAtEnd() {
+  return currentStepIndex >= stepComments.length - 1;
+}
+
+// Clear all recorded observations (used by Reset)
+function clearMergeSortComments() {
+  stepComments = [];
+  pendingComment = "";
+  currentStepIndex = 0;
+  displayComment("");
+}
 
 /*global alert: true, ODSA */
 $(document).ready(function () {
@@ -44,26 +70,71 @@ $(document).ready(function () {
     // If arrValues is null, the user gave us junk which they need to fix
     if (arrValues) {
       ODSA.AV.reset(true);
-      av = new JSAV($(".avcontainer"), { settings: settings });
+      // sizeCanvas() sets the canvas size; JSAV's own autoresize only ever
+      // widens it, which left the arrays off-centre after a window resize
+      av = new JSAV($(".avcontainer"), {
+        settings: settings,
+        autoresize: false,
+      });
+      stepComments = ["This is the array to be sorted."];
+      pendingComment = "";
+      currentStepIndex = 0;
+      // Show the observation of the step JSAV is displaying
+      av.container.on("jsav-updatecounter", function (e, current) {
+        currentStepIndex = current - 1;
+        displayComment(stepComments[currentStepIndex] || "");
+      });
       // Create a new array using the layout the user has selected
       arr = av.ds.array(arrValues, { indexed: true });
+      sizeCanvas(av.canvas, arrValues.length);
       av.displayInit();
 
       // BEGIN MERGESORT IMPLEMENTATION
       var level = 1;
       var column = 1;
-      commentsQueue.push(comments["av_c1"]);
+      addComment(comments["av_c1"]);
       mergesort(arr, level, column);
       // END MERGESORT IMPLEMENTATION
-      commentsQueue.push(comments["av_c2"]); // Show 'Done sorting!' at the end
+      // av.recorded() closes one more step (after the last merge);
+      // show 'Done sorting!' there
+      stepComments.push(comments["av_c2"]);
       av.recorded(); // mark the end
+      currentStepIndex = 0;
+      displayComment(stepComments[0]);
     }
   }
 
+  // Record a step together with its observation
+  function step() {
+    stepComments.push(pendingComment);
+    pendingComment = "";
+    av.step();
+  }
+
   // The space required for each row to be displayed
-  var canvasWidth = $("#container").width();
   var rowHeight = 75;
   var blockWidth = 32;
+
+  // Size the canvas for an array of n values. Arrays are placed by
+  // percentage of the canvas width, so they follow the window when it is
+  // resized. Below the minimum width needed to keep the arrays of every
+  // row apart, the canvas scrolls sideways instead of letting them overlap.
+  function sizeCanvas(canvas, n) {
+    var minWidth = 0,
+      rows = 0,
+      slots,
+      maxLen;
+    do {
+      slots = Math.pow(2, rows);
+      maxLen = Math.ceil(n / slots);
+      minWidth = Math.max(minWidth, slots * (maxLen * blockWidth + 10));
+      rows++;
+    } while (maxLen > 1);
+    canvas.css({
+      "min-width": minWidth + "px",
+      "min-height": rows * rowHeight + "px",
+    });
+  }
 
   /**
    * Recursively splits input array until single element arrays are achieved,
@@ -85,15 +156,15 @@ $(document).ready(function () {
       // Base case
 
       //displayComment(comments["av_c3"]);
-      commentsQueue.push(comments["av_c3"]);
-      av.step();
+      addComment(comments["av_c3"]);
+      step();
       arr.unhighlight();
     } else if (arrLen > 1) {
       // General recursive case
-      av.step();
+      step();
 
       //displayComment(comments["av_c4"]);
-      commentsQueue.push(comments["av_c4"]);
+      addComment(comments["av_c4"]);
       arr.unhighlight();
 
       // Find the middle of the array,
@@ -106,17 +177,17 @@ $(document).ready(function () {
       var subArr2 = arr.slice(midPoint, arrLen);
       var avSubArr2 = av.ds.array(subArr2, { indexed: true, center: false });
 
-      av.step();
+      step();
 
       // Recurse on both sub-arrays
 
       //displayComment(comments["av_c5"]);
-      commentsQueue.push(comments["av_c5"]);
+      addComment(comments["av_c5"]);
       var childArr1Col = column * 2 - 1;
       var retArr1 = mergesort(avSubArr1, level + 1, childArr1Col);
 
       //displayComment(comments["av_c6"]);
-      commentsQueue.push(comments["av_c6"]);
+      addComment(comments["av_c6"]);
       var childArr2Col = column * 2;
       var retArr2 = mergesort(avSubArr2, level + 1, childArr2Col);
 
@@ -134,7 +205,7 @@ $(document).ready(function () {
    */
   function merge(origArr, arr1, arr2) {
     //displayComment(comments["av_c7"]);
-    commentsQueue.push(comments["av_c7"]);
+    addComment(comments["av_c7"]);
     // Clear the values from the original array
     for (var i = 0; i < origArr.size(); i++) {
       origArr.value(i, "");
@@ -142,7 +213,7 @@ $(document).ready(function () {
 
     arr1.highlight();
     arr2.highlight();
-    av.step();
+    step();
 
     if (arr1.size() > 1) {
       arr1.unhighlight();
@@ -157,7 +228,7 @@ $(document).ready(function () {
     while (pos1 < arr1.size() || pos2 < arr2.size()) {
       if (pos1 === arr1.size() || pos2 === arr2.size()) {
         //displayComment(comments["av_c8"]);
-        commentsQueue.push(comments["av_c8"]);
+        addComment(comments["av_c8"]);
       } else {
         // Eliminate one step for single element arrays to reduce tedium
         if (arr1.size() > 1) {
@@ -169,12 +240,12 @@ $(document).ready(function () {
           }
 
           //displayComment(comments["av_c9"]);
-          commentsQueue.push(comments["av_c9"]);
-          av.step();
+          addComment(comments["av_c9"]);
+          step();
         }
 
         //displayComment(comments["av_c10"]);
-        commentsQueue.push(comments["av_c10"]);
+        addComment(comments["av_c10"]);
       }
 
       if (
@@ -182,7 +253,7 @@ $(document).ready(function () {
         (arr1.value(pos1) <= arr2.value(pos2) || pos2 === arr2.size())
       ) {
         arr1.unhighlight(pos1).highlightBlue(pos1);
-        av.step();
+        step();
 
         origArr.value(index, arr1.value(pos1));
         // Clear the value from the previous array
@@ -191,7 +262,7 @@ $(document).ready(function () {
         pos1++;
       } else {
         arr2.unhighlight(pos2).highlightBlue(pos2);
-        av.step();
+        step();
 
         origArr.value(index, arr2.value(pos2));
         // Clear the value from the previous array
@@ -203,18 +274,17 @@ $(document).ready(function () {
       origArr.highlightBlue(index);
 
       //displayComment(comments["av_c11"]);
-      commentsQueue.push(comments["av_c11"]);
-      av.step();
+      addComment(comments["av_c11"]);
+      step();
 
       origArr.unhighlightBlue(index).markSorted(index);
       index++;
     }
 
-    //displayComment(comments["av_c12"]);
-    //commentsQueue.push(comments["av_c12"])
+    addComment(comments["av_c12"]);
     arr1.hide();
     arr2.hide();
-    av.step();
+    step();
 
     av.clearumsg();
     return origArr;
@@ -233,22 +303,14 @@ $(document).ready(function () {
     // Calculate the number of arrays in the current row
     var numArrInRow = Math.pow(2, level - 1);
 
-    // Calculate the left value of the current array by dividing
-    // the width of the canvas by twice the number of arrays that should
-    // appear in that row: (canvasWidth / (2 * numArrInRow))
-    // Odd multiples of the resulting value define a line through the
-    // center of each array in the row and are found using the formula
-    // (2 * column - 1)
-    // Note: while it is not used, even multiples define the center
-    // between two consecutive arrays.
-    // Since we want the left value rather than the center value of
-    // each array we calculate the length each array
-    // (blockWidth *  arr.size()), divide this value in half and
-    // subtract it from the center line to find the left value
-
+    // Divide the canvas width into 2 * numArrInRow parts: odd multiples
+    // of one part, (2 * column - 1), give the centre line of each array in
+    // the row (as a percentage of the canvas width, so the layout follows
+    // the window size). Subtract half the array's length
+    // (blockWidth * arr.size()) to find its left edge.
+    var centre = (100 * (2 * column - 1)) / (2 * numArrInRow);
     var left =
-      (canvasWidth / (2 * numArrInRow)) * (2 * column - 1) -
-      (blockWidth * arr.size()) / 2;
+      "calc(" + centre + "% - " + (blockWidth * arr.size()) / 2 + "px)";
     var top = rowHeight * (level - 1);
 
     // Set the top and left values so that all arrays are spaced properly

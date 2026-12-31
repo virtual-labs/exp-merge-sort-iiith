@@ -39,6 +39,7 @@
               pause the demo at any time, and resume it whenever you want.
             </li>
             <li>Click on <b>Reset</b> to reset the demo and start again.</li>
+            <li>On a small screen, swipe the arrays sideways to see them all.</li>
           </ul>
         </div>
       </div>
@@ -91,17 +92,17 @@
         $("#autoplay").prop("disabled", true).css("opacity", "0.5");
 
         $("#setup").click(function () {
-          displayComment("");
-          commentsQueue = [];
+          if (autoPlayInterval) {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = null;
+            $("#autoplay").text("Auto Play");
+          }
+          clearMergeSortComments();
           $("#arraysize").val(6);
           $("#arrayValues").val("10,5,12,17,2,22");
           $("#run").click();
           $("#autoplay").prop("disabled", false).css("opacity", "1");
         });
-        /*$("#next").click(function () {
-          $(".jsavforward").click();
-          displayComment(commentsQueue.shift());
-        });*/
         $("#resetArt").click(function () {
           // Stop auto play if it's running
           if (autoPlayInterval) {
@@ -110,73 +111,40 @@
             $("#autoplay").text("Auto Play");
           }
           $("#reset").click();
-          displayComment("");
-          commentsQueue = [];
+          clearMergeSortComments();
 
           // Disable Auto Play button after reset
           $("#autoplay").prop("disabled", true).css("opacity", "0.5");
         });
 
         let autoPlayInterval = null;
-        let isPaused = false;
         $("#autoplay").text("Auto Play");
+
+        // Move one step forward; stop when the last step is reached.
+        // The observation is shown by mergesortDemo.js for each step.
+        function autoStep() {
+          if (mergeSortAtEnd()) {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = null;
+            $("#autoplay").text("Auto Play");
+            return;
+          }
+          $(".jsavforward").click();
+        }
+
         $("#autoplay").click(function () {
           if ($(this).prop("disabled")) {
             return;
           }
-          if (autoPlayInterval && !isPaused) {
+          if (autoPlayInterval) {
             // Pause the demo
             clearInterval(autoPlayInterval);
             autoPlayInterval = null;
-            isPaused = true;
             $("#autoplay").text("Resume Demo");
-          } else if (isPaused) {
-            // Resume the demo
-            isPaused = false;
-            $("#autoplay").text("Pause Demo");
-            autoPlayInterval = setInterval(() => {
-              if (commentsQueue.length > 0) {
-                $(".jsavforward").click();
-                displayComment(commentsQueue.shift());
-              } else {
-                clearInterval(autoPlayInterval);
-                autoPlayInterval = null;
-                isPaused = false;
-                $("#autoplay").text("Auto Play");
-                displayComment(comments["av_c2"]);
-                // Advance JSAV visualization to the end
-                if ($(".jsavend").length) {
-                  $(".jsavend").click();
-                } else {
-                  // If no .jsavend button, keep clicking .jsavforward until disabled
-                  let forwardBtn = $(".jsavforward");
-                  let maxSteps = 1000; // safety limit
-                  while (
-                    forwardBtn.length &&
-                    !forwardBtn.prop("disabled") &&
-                    maxSteps-- > 0
-                  ) {
-                    forwardBtn.click();
-                  }
-                }
-              }
-            }, 1500);
           } else {
-            // Start auto play
-            isPaused = false;
+            // Start or resume the demo
             $("#autoplay").text("Pause Demo");
-            autoPlayInterval = setInterval(() => {
-              if (commentsQueue.length > 0) {
-                $(".jsavforward").click();
-                displayComment(commentsQueue.shift());
-              } else {
-                clearInterval(autoPlayInterval);
-                autoPlayInterval = null;
-                isPaused = false;
-                $("#autoplay").text("Auto Play");
-                displayComment(comments["av_c2"]);
-              }
-            }, 1500);
+            autoPlayInterval = setInterval(autoStep, 1500);
           }
         });
         // Make sure NOT to automatically trigger the setup

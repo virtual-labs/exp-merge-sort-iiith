@@ -21,6 +21,7 @@ $(document).ready(function () {
   $("#resetBtn, #resetArt").on("click", function () {
     $("#answerBox").hide();
     $("#successBox").hide();
+    $("#exerciseMessage").text("");
     // Reset any global variables
     window.initialArray = null;
     // Reset the exercise
@@ -33,22 +34,53 @@ $(document).ready(function () {
     }
 
     var arr = window.initialArray.slice();
-    var sortedArr = arr.slice().sort(function (a, b) {
-      return a - b;
-    });
+    var lines = [];
+
+    // Same split and merge rules as the graded model solution:
+    // the left half is sorted completely before the right half,
+    // and on equal values the value from the left subarray goes first
+    function sortRange(l, r) {
+      if (l === r) {
+        return [arr[l]];
+      }
+      var mid = Math.floor((l + r) / 2);
+      var left = sortRange(l, mid);
+      var right = sortRange(mid + 1, r);
+      var merged = [];
+      var i = 0,
+        j = 0;
+      while (i < left.length || j < right.length) {
+        if (j >= right.length || (i < left.length && left[i] <= right[j])) {
+          merged.push(left[i++]);
+        } else {
+          merged.push(right[j++]);
+        }
+      }
+      lines.push(
+        lines.length +
+          1 +
+          ". Merge [" +
+          left.join(", ") +
+          "] and [" +
+          right.join(", ") +
+          "] into [" +
+          merged.join(", ") +
+          "]"
+      );
+      return merged;
+    }
+    var sortedArr = sortRange(0, arr.length - 1);
 
     return `<div style='max-height:140px;overflow-y:auto;'>
     <b>Original array:</b> [${arr.join(", ")}]<br><br>
+    <b>Merges, in the order they must be done:</b><br>
+    ${lines.join("<br>")}<br><br>
     <b>Final sorted array:</b> [${sortedArr.join(", ")}]<br><br>
-    <b>How to solve:</b><br>
-    1. Start from the bottom level (single elements)<br>
-    2. Click smaller values first when merging two arrays<br>
-    3. Work your way up level by level<br>
-    4. Always merge into the array directly above<br>
+    In each merge, repeatedly move the smaller front value into the next
+    empty cell of the array above.
     </div>`;
   }
 
-  var canvasWidth = $("#container").width(); // The width of the display
   var rowHeight = 70; // Space required for each row to be displayed
   var blockWidth = 32; // The width of an array element
 
@@ -61,7 +93,9 @@ $(document).ready(function () {
     initialArray = [],
     userAnswerValue = [],
     userAnswerDepth = [],
-    av = new JSAV($(".avcontainer"), { settings: settings }),
+    // sizeCanvas() sets the canvas size; JSAV's own autoresize only ever
+    // widens it, which left the arrays off-centre after a window resize
+    av = new JSAV($(".avcontainer"), { settings: settings, autoresize: false }),
     exercise;
 
   // Stores the various JSAV arrays created for the user to enter their solution
@@ -93,6 +127,7 @@ $(document).ready(function () {
 
     // Dynamically create arrays
     arrays = {};
+    sizeCanvas(av.canvas, initialArray.length);
     initArrays(0, initialArray.length - 1, 1, 1, userAnswerDepth, arrays, av);
 
     // Reset the merge variables
@@ -218,6 +253,27 @@ $(document).ready(function () {
     );
   }
 
+  // Size the canvas for an array of n values. Arrays are placed by
+  // percentage of the canvas width, so they follow the window when it is
+  // resized. Below the minimum width needed to keep the arrays of every
+  // row apart, the canvas scrolls sideways instead of letting them overlap.
+  function sizeCanvas(canvas, n) {
+    var minWidth = 0,
+      rows = 0,
+      slots,
+      maxLen;
+    do {
+      slots = Math.pow(2, rows);
+      maxLen = Math.ceil(n / slots);
+      minWidth = Math.max(minWidth, slots * (maxLen * blockWidth + 10));
+      rows++;
+    } while (maxLen > 1);
+    canvas.css({
+      "min-width": minWidth + "px",
+      "min-height": rows * rowHeight + "px",
+    });
+  }
+
   // Calculate and set the appropriate "top" and "left" CSS values based
   // on the specified array's level of recursion, column number and the
   // number of elements in the array
@@ -228,19 +284,14 @@ $(document).ready(function () {
     // Calculate the number of arrays in the current row
     var numArrInRow = Math.pow(2, level - 1);
 
-    // Calculate the left value of the current array by dividing
-    // the width of the canvas by twice the number of arrays that should
-    // appear in that row: (canvasWidth / (2 * numArrInRow))
-    // Odd multiples of the resulting value define a line through the center
-    // of each array in the row, found using the formula (2 * column - 1)
-    // Note: while it is not used, even multiples define the center between
-    // two consecutive arrays. Since we want the left value rather than the
-    // center value of each array we calculate the length each array
-    // (blockWidth *  arr.size()), divide this value in half and
-    // subtract it from the center line to find the left value
-    var elementLeft =
-        (canvasWidth / (2 * numArrInRow)) * (2 * column - 1) -
-        (blockWidth * arr.size()) / 2,
+    // Divide the canvas width into 2 * numArrInRow parts: odd multiples
+    // of one part, (2 * column - 1), give the centre line of each array in
+    // the row (as a percentage of the canvas width, so the layout follows
+    // the window size). Subtract half the array's length
+    // (blockWidth * arr.size()) to find its left edge.
+    var centre = (100 * (2 * column - 1)) / (2 * numArrInRow),
+      elementLeft =
+        "calc(" + centre + "% - " + (blockWidth * arr.size()) / 2 + "px)",
       elementTop = rowHeight * (level - 1);
 
     // Set the top and left values so that all arrays are spaced properly
@@ -314,8 +365,8 @@ $(document).ready(function () {
         // Right sublist exhausted
         jsav.effects.moveValue(lArray, i1 - l, currArray, curr - l);
         modelArray.value(curr, temp[i1++]);
-      } else if (temp[i1] < temp[i2]) {
-        // Get smaller
+      } else if (temp[i1] <= temp[i2]) {
+        // Get smaller (left first on equal values, so the sort is stable)
         jsav.effects.moveValue(lArray, i1 - l, currArray, curr - l);
         modelArray.value(curr, temp[i1++]);
       } else {
@@ -389,6 +440,11 @@ $(document).ready(function () {
     var subArr1 =
       arrays["array_" + (destDepth + 1) + "_" + (2 * destColumn - 1)];
     var subArr2 = arrays["array_" + (destDepth + 1) + "_" + 2 * destColumn];
+    var destArr = arrays["array_" + destDepth + "_" + destColumn];
+    if (!subArr1 || !subArr2 || !destArr) {
+      // The state could not be matched to a merge; leave it unchanged
+      return;
+    }
 
     // Get the index of the first non-empty element in each sublist
     var subArr1Idx = -1;
@@ -435,7 +491,6 @@ $(document).ready(function () {
     clickHandler(srcArr, srcIndex);
 
     // Select the destination where the element should be moved
-    var destArr = arrays["array_" + destDepth + "_" + destColumn];
     clickHandler(destArr, destIndex);
   }
 
@@ -485,6 +540,24 @@ $(document).ready(function () {
 
   // Click handler for all array elements
   function clickHandler(arr, index) {
+    // JSAV grades a move only after its animations finish. A click before
+    // that would be graded together with the previous move and marked
+    // wrong, so ignore clicks until the previous move has been graded.
+    if (av.isAnimating() || av.container.hasClass("jsavplaying")) {
+      return;
+    }
+    // Make the student's own moves without animation, so each move is
+    // graded straight away
+    var prevFx = $.fx.off;
+    $.fx.off = true;
+    try {
+      handleClick(arr, index);
+    } finally {
+      $.fx.off = prevFx;
+    }
+  }
+
+  function handleClick(arr, index) {
     if (mergeValueIndex === -1) {
       // No element is currently selected,
       // select the current element
@@ -514,6 +587,30 @@ $(document).ready(function () {
         mergeValueArr !== null &&
         mergeValueIndex > -1
       ) {
+        // Merges must follow the recursive order (left half first).
+        // Refuse a move into any other array, with an explanation,
+        // instead of letting it be graded and replaced by another merge.
+        var next = nextMerge(0, initialArray.length - 1, 1, 1);
+        if (next && arr !== next.parent) {
+          showExerciseMessage(
+            "Not yet: merge sort finishes the left half before the right half. " +
+              "The next merge combines [" +
+              remainingValues(next.left) +
+              "] and [" +
+              remainingValues(next.right) +
+              "]."
+          );
+          resetMergeVars();
+          return;
+        }
+        if (next && mergeValueArr !== next.left && mergeValueArr !== next.right) {
+          showExerciseMessage(
+            "Take the value from one of the two arrays directly below the array you are filling."
+          );
+          resetMergeVars();
+          return;
+        }
+        showExerciseMessage("");
         // Complete merge by setting the value of the current element
         // to the stored value
         arr.value(index, mergeValueArr.value(mergeValueIndex));
@@ -547,6 +644,48 @@ $(document).ready(function () {
         resetMergeVars();
       }
     }
+  }
+
+  // Find the next merge in the order the model solution uses (post-order:
+  // left half before right half). A merge is still to be done while either
+  // of its two child arrays holds values. Returns the parent array and its
+  // two child arrays, or null when every merge is done.
+  function nextMerge(left, right, level, column) {
+    if (left === right) {
+      return null;
+    }
+    var mid = Math.floor((left + right) / 2);
+    var found =
+      nextMerge(left, mid, level + 1, 2 * column - 1) ||
+      nextMerge(mid + 1, right, level + 1, 2 * column);
+    if (found) {
+      return found;
+    }
+    var leftArr = arrays["array_" + (level + 1) + "_" + (2 * column - 1)];
+    var rightArr = arrays["array_" + (level + 1) + "_" + 2 * column];
+    if (remainingValues(leftArr) !== "" || remainingValues(rightArr) !== "") {
+      return {
+        parent: arrays["array_" + level + "_" + column],
+        left: leftArr,
+        right: rightArr,
+      };
+    }
+    return null;
+  }
+
+  // Values still waiting to be merged in a child array
+  function remainingValues(arr) {
+    var vals = [];
+    for (var i = 0; i < arr.size(); i++) {
+      if (arr.value(i) !== "") {
+        vals.push(arr.value(i));
+      }
+    }
+    return vals.join(", ");
+  }
+
+  function showExerciseMessage(text) {
+    $("#exerciseMessage").text(text);
   }
 
   // Convenience function to reset the merge variables

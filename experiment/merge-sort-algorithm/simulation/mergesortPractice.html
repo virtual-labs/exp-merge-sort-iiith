@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>Mergesort Visualization Demo</title>
+    <title>Merge Sort Practice</title>
     <meta charset="utf-8" />
     <link
       rel="stylesheet"
@@ -37,8 +37,10 @@
               directly or change the size and values as you like.
             </li>
             <li>
-              To use your own array, select the length and enter numbers
-              separated by commas (for example: 5, 3, 8, 1).
+              Leave the values box empty and choose a size for a random
+              array, or type 5 to 12 whole numbers from 0 to 999 separated by
+              commas (for example: 5, 3, 8, 1, 9). The array size is set from
+              the number of values you type.
             </li>
             <li>
               Click <b>Setup</b> to update the array and get ready for sorting.
@@ -54,6 +56,7 @@
             <li>
               Click <b>Reset</b> to start over with a new or the same array.
             </li>
+            <li>On a small screen, swipe the arrays sideways to see them all.</li>
           </ul>
         </div>
       </div>
@@ -65,9 +68,9 @@
             <input id="reset" type="button" name="reset" />
           </p>
         </form>
-        <label id="arraysizeLabel" for="arraysize"></label>
+        <label id="arraysizeLabel" for="arraysize">Array size (for a random array):</label>
         <select id="arraysize"></select>
-        <label id="arrayValuesLabel" for="arrayValues"></label>
+        <label id="arrayValuesLabel" for="arrayValues">Array values:</label>
         <input
           size="25"
           name="arrayValues"
@@ -107,18 +110,33 @@
     <script>
       function handlers() {
         $("#setup").click(function () {
-          displayComment("");
-          commentsQueue = [];
+          // Only whole numbers from 0 to 999 (an empty box gives random values)
+          var text = $("#arrayValues").val().trim();
+          if (text !== "" && !/^\d{1,3}(\s*,\s*\d{1,3})*$/.test(text)) {
+            displayComment(
+              "Please enter whole numbers from 0 to 999, separated by commas " +
+                "(for example: 5, 3, 8, 1). Negative numbers and decimals are not allowed."
+            );
+            return;
+          }
+          var count = text === "" ? 0 : text.split(",").length;
+          if (text !== "" && (count < 5 || count > 12)) {
+            displayComment(
+              "Please enter between 5 and 12 values (you entered " + count + "). " +
+                "The array size is set from the number of values you type."
+            );
+            return;
+          }
+          clearMergeSortComments();
           $("#run").click();
         });
         $("#next").click(function () {
+          // The observation for each step is shown by mergesortDemo.js
           $(".jsavforward").click();
-          displayComment(commentsQueue.shift());
         });
         $("#resetArt").click(function () {
           $("#reset").click();
-          displayComment("");
-          commentsQueue = [];
+          clearMergeSortComments();
         });
 
         $("#setup").click();
