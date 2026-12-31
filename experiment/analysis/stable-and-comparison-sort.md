@@ -12,7 +12,7 @@ A sorting algorithm is said to be **stable** if two objects with equal keys appe
 
 ### Is Merge Sort stable?
 
-Yes, Merge Sort is a stable sorting algorithm. Look at the picture below and keep and eye out for the ordering of 23 and 23*. Note how the original order of these elements is retained throughout the sorting process. The relative positioning of **23** and **23*** does not change in the sorted output.
+Yes, Merge Sort is a stable sorting algorithm. Look at the picture below and keep an eye out for the ordering of 23 and 23*. Note how the original order of these elements is retained throughout the sorting process. The relative positioning of **23** and **23*** does not change in the sorted output.
 ### Stability of Merge Sort
 <img src="images/stablemerge.png"/>
 

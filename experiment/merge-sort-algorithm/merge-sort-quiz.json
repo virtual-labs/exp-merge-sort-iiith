@@ -7,14 +7,14 @@
         "a": "2 rounds, 6 splits",
         "b": "3 rounds, 6 splits",
         "c": "6 rounds, 2 splits",
-        "d": "6 splits, 3 rounds"
+        "d": "3 rounds, 7 splits"
       },
       "correctAnswer": "b",
       "explanations": {
         "a": "Incorrect. Seven elements require another splitting level before all subarrays contain one element.",
         "b": "Correct. The seven elements are divided over three rounds until the subarrays contain single elements, requiring six total split operations.",
         "c": "Incorrect. The number of rounds and the number of individual split operations are different quantities.",
-        "d": "Incorrect. The number of individual split operations is not the same as the number of splitting rounds."
+        "d": "Incorrect. Each split turns one subarray into two, so going from one array to seven single-element subarrays takes one split fewer than the number of elements."
       },
       "difficulty": "intermediate"
     },
@@ -90,16 +90,16 @@
       "question": "6. Why can a one-element subarray be considered sorted in merge sort?",
       "answers": {
         "a": "It contains the largest possible value.",
-        "b": "There is no pair of elements within it that can be out of order.",
+        "b": "It does not need to be stored in memory.",
         "c": "It has already been compared with every other element.",
-        "d": "It does not need to be stored in memory."
+        "d": "There is no pair of elements within it that can be out of order."
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. A one-element subarray does not necessarily contain the largest value.",
-        "b": "Correct. With only one element, there is no second element with which it could be out of order.",
+        "b": "Incorrect. The element still needs to be stored while the algorithm executes.",
         "c": "Incorrect. A one-element subarray does not need to have been compared with every other element.",
-        "d": "Incorrect. The element still needs to be stored while the algorithm executes."
+        "d": "Correct. With only one element, there is no second element with which it could be out of order."
       },
       "difficulty": "beginner"
     },
@@ -124,32 +124,32 @@
       "question": "8. Why does merge sort have $O(N\\log N)$ time complexity even in the worst case?",
       "answers": {
         "a": "It performs only one comparison for the entire input.",
-        "b": "It divides the array into a logarithmic number of levels and performs linear total merging work at each level.",
+        "b": "It uses constant space during every merge.",
         "c": "It always removes half of the elements after every comparison.",
-        "d": "It uses constant space during every merge."
+        "d": "It divides the array into a logarithmic number of levels and performs linear total merging work at each level."
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Sorting an array requires many comparisons and element-processing operations.",
-        "b": "Correct. The division creates approximately $\\log_2 N$ levels, while the total merging work at each level is $O(N)$.",
+        "b": "Incorrect. Standard merge sort generally uses additional space during merging.",
         "c": "Incorrect. Merge sort does not remove elements while sorting them.",
-        "d": "Incorrect. Standard merge sort generally uses additional space during merging."
+        "d": "Correct. The division creates approximately $\\log_2 N$ levels, while the total merging work at each level is $O(N)$."
       },
       "difficulty": "advanced"
     },
     {
       "question": "9. Which statement about the merge phase of merge sort is correct when merging two sorted subarrays?",
       "answers": {
-        "a": "Every element in the first subarray must be compared with every element in the second subarray.",
+        "a": "The merge operation can use the sorted order of the two subarrays to process their elements efficiently.",
         "b": "The two subarrays must first be shuffled randomly.",
-        "c": "The merge operation can use the sorted order of the two subarrays to process their elements efficiently.",
+        "c": "Every element in the first subarray must be compared with every element in the second subarray.",
         "d": "The merge operation ignores the values of the elements."
       },
-      "correctAnswer": "c",
+      "correctAnswer": "a",
       "explanations": {
-        "a": "Incorrect. The merge operation does not require every possible pair of elements to be compared.",
+        "a": "Correct. Because both subarrays are already sorted, their elements can be compared from their current front positions to construct the merged result efficiently.",
         "b": "Incorrect. Random shuffling would discard the useful ordering already established in the subarrays.",
-        "c": "Correct. Because both subarrays are already sorted, their elements can be compared from their current front positions to construct the merged result efficiently.",
+        "c": "Incorrect. The merge operation does not require every possible pair of elements to be compared.",
         "d": "Incorrect. The values determine which element should be placed next in the merged result."
       },
       "difficulty": "advanced"

@@ -1,6 +1,6 @@
 {
   "unit-type": "lu",
-  "label": "Mege Sort Experiment",
+  "label": "Merge Sort Experiment",
   "basedir": ".",
   "LaTeXinMD": "true",
   "code-assessment": {

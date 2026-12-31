@@ -21,9 +21,9 @@ And above all, a curiosity to learn and explore..!
 | Module  |Weightage  | Expectation  |   
 |--------|----------|-----------------| 
 | Pre-Test  | 10%  |Solve All Questions   |  
-|Split   |20%   | Practice how to recursively split arrays  |  
-|Merge   |  20% | Practice how to merge sorted arrays  |   
-| Merge Sort  |30%   |  Practice the full algorithm | 
+| Divide and Conquer | 20% | Understand the divide and conquer strategy |
+| Merge Sort Algorithm | 30% | Practice the full algorithm with the demo, practice and exercise |
+| Analysis | 20% | Understand the time and space complexity, stability and comparison with other sorts |
 |  Post-test 	 |  20% | Solve all Questions  | 
 
 

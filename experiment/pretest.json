@@ -67,7 +67,7 @@
         "c": "Correct. If you split into more parts each time, you reach the smallest pieces faster, so fewer rounds are needed.",
         "d": "Incorrect. Increasing the number of parts per step actually reduces the number of rounds needed."
       },
-      "difficulty": "Advanced"
+      "difficulty": "advanced"
     },
     {
       "question": "5. In merge sort, why are the elements repeatedly divided until the subarrays contain only one element?",
@@ -84,7 +84,7 @@
         "c": "Incorrect. A one-element subarray still requires memory to store its element.",
         "d": "Incorrect. Reaching one-element subarrays does not make the complete sorting process constant time."
       },
-      "difficulty": "Beginner"
+      "difficulty": "beginner"
     },
     {
       "question": "6. For an array containing $N$ elements, approximately how many splitting levels are required in merge sort to reach subarrays containing one element?",
@@ -101,7 +101,7 @@
         "c": "Incorrect. $N-1$ is not the number of splitting levels in a balanced divide-and-conquer process.",
         "d": "Incorrect. The number of splitting levels does not grow linearly as $2N$."
       },
-      "difficulty": "Intermediate"
+      "difficulty": "intermediate"
     },
     {
       "question": "7. Which statement describes the base case of the recursive division process in merge sort?",
@@ -118,7 +118,7 @@
         "c": "Correct. An empty or one-element subarray is already sorted and forms the base case of merge sort.",
         "d": "Incorrect. The number of splitting levels depends on the size of the input array."
       },
-      "difficulty": "Intermediate"
+      "difficulty": "intermediate"
     },
     {
       "question": "8. When merging two sorted subarrays in ascending order, which operation is repeatedly performed?",
@@ -135,7 +135,7 @@
         "c": "Incorrect. Random selection does not guarantee that the resulting array remains sorted.",
         "d": "Incorrect. The subarrays are already sorted by the recursive process; re-sorting them would be redundant and defeats the purpose of the divide-and-conquer approach."
       },
-      "difficulty": "Advanced"
+      "difficulty": "advanced"
     },
     {
       "question": "9. Which expression best represents the worst-case time complexity of merge sort for an array containing $N$ elements?",
@@ -152,7 +152,7 @@
         "c": "Incorrect. O(log N) only accounts for the number of splitting levels, but at each level, O(N) work is done during merging. The total work across all levels gives O(N log N), not just O(log N).",
         "d": "Correct. Merge sort has approximately $\\log_2 N$ levels, with $O(N)$ merging work across each level, resulting in $O(N\\log N)$ time."
       },
-      "difficulty": "Advanced"
+      "difficulty": "advanced"
     }
   ]
 }

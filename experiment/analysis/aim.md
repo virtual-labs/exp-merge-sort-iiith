@@ -10,6 +10,6 @@ In this module, we will be learning about:
 
 - **Stable Sort and Comparison Sort** : We will learn about what stable and comparison sorts are. Then we will see how merge sort is a stable comparison sort.
 
-- **Applications** : We will compare merge sort with other sorting algorithms and see in which situations Merge Sort is the optimal approach to take.
+- **Comparison with other Algorithms** : We will compare the time and space complexity of merge sort with other sorting algorithms.
 
 
