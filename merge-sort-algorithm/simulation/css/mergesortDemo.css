@@ -1,0 +1,155 @@
+#container {
+  position: relative;
+  width: auto;
+  height: auto;
+  overflow-y: visible;
+  overflow-x: hidden;
+}
+
+.avcontainer {
+  overflow: visible;
+  position: relative;
+  min-height: 400px;
+}
+
+.jsavarray {
+  position: absolute;
+}
+
+#allInput {
+  position: relative;
+  text-align: center;
+  padding: 2vh;
+}
+
+.comment-box {
+  margin-top: 1%;
+  min-height: 11vh;
+  width: auto;
+  padding: 10px;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+}
+
+select {
+  padding: 7px 20px;
+  margin-right: 30px;
+  box-sizing: border-box;
+  width: 12%;
+  margin-bottom: 10px;
+}
+
+.button-input:disabled {
+  background-color: #ccc !important;
+  color: #666 !important;
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+
+/* Simple mobile responsive adjustments */
+@media screen and (max-width: 768px) {
+  #container {
+    padding: 10px;
+  }
+
+  #allInput {
+    padding: 10px;
+  }
+
+  /* Buttons share one row, so the arrays stay close to them */
+  .button-input {
+    display: inline-block;
+    width: auto;
+    min-width: 28%;
+    margin: 4px 1%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+  }
+
+  .comment-box {
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+    min-height: 80px;
+  }
+
+  /* The canvas scrolls sideways when a large array needs more room
+     than the screen (its minimum width is set by mergesortDemo.js) */
+  .avcontainer {
+    overflow-x: auto;
+    overflow-y: visible;
+    margin-top: 10px;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    background-color: white;
+    position: relative;
+  }
+
+  #allInput label {
+    display: block;
+    margin-top: 6px;
+  }
+
+  #allInput .text-box {
+    width: 80%;
+    max-width: 250px;
+    margin-bottom: 6px;
+  }
+
+  select {
+    width: 80%;
+    max-width: 200px;
+    margin: 4px auto;
+    display: block;
+  }
+
+  .instruction-box .content {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+/* Landscape mobile adjustments */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  #allInput {
+    padding: 5px;
+  }
+
+  .button-input {
+    margin: 4px 1%;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .comment-box {
+    padding: 8px;
+    margin: 8px 0;
+    min-height: 60px;
+    font-size: 12px;
+  }
+
+  .avcontainer {
+    margin-top: 8px;
+  }
+
+  .instruction-box {
+    margin-bottom: 8px;
+  }
+}
+
+/* Desktop - ensure no scaling issues */
+@media screen and (min-width: 769px) {
+  .avcontainer {
+    min-height: 400px;
+  }
+
+  .avcontainer .jsavarray {
+    transform: none;
+  }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mergesort Proficiency Exercise</title>
+    <meta charset="utf-8" />
+    <link
+      rel="stylesheet"
+      href="static/lib/JSAV/css/JSAV.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="static/lib/ODSA/odsaAV-min.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="static/lib/ODSA/odsaStyle-min.css"
+      type="text/css"
+    />
+    <link rel="stylesheet" href="css/mergesortExercise.css" type="text/css" />
+  </head>
+
+  <body onload="">
+    <div id="parent">
+      <div class="instruction-box">
+        <button class="collapsible" id="instructionsToggle">
+          Instructions
+        </button>
+        <div class="content" id="instructionsContent" style="display: none">
+          <ul>
+            <li>
+              <strong>Goal:</strong> Practice the merge sort algorithm by
+              manually merging smaller sorted arrays into larger ones.
+            </li>
+            <li>
+              <strong>How merge sort works:</strong> The array has already
+              been split down to single elements. Merge the subarrays back
+              together in the order the recursive algorithm does: always
+              finish sorting the <b>left</b> half of an array before the
+              <b>right</b> half, then merge the two halves into the array
+              above.
+            </li>
+            <li>
+              <strong>To merge two arrays:</strong>
+              <ol>
+                <li>
+                  Click on the smaller value from either left or right subarray
+                </li>
+                <li>
+                  Click on the next empty position in the merged array above
+                </li>
+                <li>Repeat until both subarrays are empty</li>
+              </ol>
+            </li>
+            <li>
+              <strong>Rules:</strong>
+              <ul>
+                <li>
+                  Always choose the smallest available value from the front of
+                  either subarray
+                </li>
+                <li>
+                  You can only merge into the array directly above (one level
+                  up)
+                </li>
+                <li>
+                  Start with the leftmost pair of single elements; do not
+                  merge a right subarray until everything to its left has
+                  been merged. A move out of this order is refused, and a
+                  message shows which merge comes next
+                </li>
+                <li>
+                  If two front values are equal, move the one from the left
+                  subarray first (this keeps merge sort stable)
+                </li>
+                <li>
+                  If you make a mistake, a message tells you, and your move is
+                  replaced with the correct one so that you can continue
+                </li>
+              </ul>
+            </li>
+            <li><strong>Controls:</strong></li>
+            <ul>
+              <li>Click <b>Reset</b> to start over with a new random array</li>
+              <li>On a small screen, swipe the arrays sideways to see them all.</li>
+              <li>
+                Click <b>Get Answer</b> to see every merge, in the order it
+                must be done
+              </li>
+            </ul>
+          </ul>
+        </div>
+      </div>
+      <div id="container">
+        <p class="jsavexercisecontrols" style="display: none"></p>
+        <form class="avcontainer">
+          <div id="arrays" class="jsavcanvas"></div>
+        </form>
+        <div id="allInput">
+          <button type="button" class="button-input" id="resetArt">
+            Reset
+          </button>
+          <button type="button" class="button-input" id="getAnswer">
+            Get Answer
+          </button>
+        </div>
+        <p id="exerciseMessage" aria-live="polite"></p>
+        <div
+          id="answerBox"
+          style="
+            display: none;
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #aaa;
+            margin: 10px auto;
+            width: 90%;
+            background: #fafafa;
+            padding: 10px;
+            text-align: left;
+          "
+        >
+          <pre id="answerSequence" style="white-space: pre-wrap"></pre>
+        </div>
+        <div
+          id="successBox"
+          style="
+            display: none;
+            color: green;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 10px auto;
+          "
+        >
+          Congratulations! The array is fully sorted!
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+    <script src="static/lib/JSAV/lib/jquery.transit.js"></script>
+    <script src="static/lib/JSAV/build/JSAV-min.js"></script>
+    <script src="static/lib/ODSA/odsaUtils-min.js"></script>
+    <script src="static/lib/ODSA/odsaAV-min.js"></script>
+    <script src="js/mergesortExercise.js"></script>
+  <script src="../../assets/js/iframeResize.js"></script>
+        
+        </body>
+</html>

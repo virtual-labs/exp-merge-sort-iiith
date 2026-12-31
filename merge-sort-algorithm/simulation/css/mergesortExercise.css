@@ -1,0 +1,171 @@
+.collapsible {
+  background-color: #f1f1f1;
+  color: #333;
+  cursor: pointer;
+  padding: 8px 16px;
+  width: 100%;
+  border: none;
+  text-align: center;
+  outline: none;
+  font-size: 1.1em;
+  margin-bottom: 4px;
+}
+
+.collapsible.active,
+.collapsible:hover {
+  background-color: #e2e2e2;
+}
+
+.content {
+  display: none;
+  padding: 0 18px;
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.content ol,
+.content ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.content li {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+#answerBox {
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #aaa;
+  margin: 10px auto 15px auto;
+  width: 90%;
+  background: #fafafa;
+  padding: 10px;
+  text-align: left;
+  position: relative;
+  z-index: 5;
+}
+
+#successBox {
+  color: green !important;
+  font-weight: bold !important;
+  font-size: 1.2em !important;
+  margin: 15px auto !important;
+  display: none;
+  padding: 15px !important;
+  border: 2px solid green !important;
+  border-radius: 5px !important;
+  background-color: #f0fff0 !important;
+  text-align: center !important;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  z-index: 10;
+  clear: both;
+}
+
+#parent {
+  text-align: center;
+  width: 100%;
+  overflow: visible;
+  min-height: 100vh;
+}
+
+#container {
+  display: inline-block;
+  width: 785px;
+  height: 610px;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.jsavcanvas {
+  overflow: hidden;
+}
+
+.jsavarray {
+  position: absolute;
+}
+
+.jsavcontainer {
+  overflow: visible;
+}
+
+/* The arrays keep a minimum spacing (set by mergesortExercise.js); on a
+   narrow screen the exercise area scrolls sideways instead of overlapping */
+form.avcontainer {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.jsavhighlight {
+  font-size: 110%;
+}
+
+.button-input {
+  margin: 5px 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+.button-input:hover {
+  background-color: #0056b3;
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+  #container {
+    width: 100%;
+    height: auto;
+    min-height: 400px;
+  }
+
+  .content {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .content li {
+    margin: 8px 0;
+  }
+
+  .button-input {
+    display: inline-block;
+    min-width: 40%;
+    margin: 6px 1%;
+    padding: 12px;
+  }
+
+  #answerBox {
+    width: 95%;
+    font-size: 14px;
+  }
+
+  #successBox {
+    font-size: 1.1em;
+    margin: 15px 5px;
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  #container {
+    min-height: 300px;
+  }
+}
+
+#exerciseMessage {
+  min-height: 1.4em;
+  margin: 8px auto;
+  width: 90%;
+  color: #b03a2e;
+  font-weight: bold;
+}

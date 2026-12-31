@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Merge Sort Practice</title>
+    <meta charset="utf-8" />
+    <link
+      rel="stylesheet"
+      href="static/lib/JSAV/css/JSAV.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="static/lib/ODSA/odsaAV-min.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="static/lib/ODSA/odsaStyle-min.css"
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
+      href="../../assets/css/common-styles-responsive.css"
+    />
+
+    <link rel="stylesheet" href="css/mergesortDemo.css" type="text/css" />
+  </head>
+
+  <body onload="handlers()">
+    <div id="container">
+      <div class="instruction-box">
+        <button class="collapsible">Instructions</button>
+        <div class="content">
+          <ul>
+            <li>
+              A default array is shown when the page loads. You can use it
+              directly or change the size and values as you like.
+            </li>
+            <li>
+              Leave the values box empty and choose a size for a random
+              array, or type 5 to 12 whole numbers from 0 to 999 separated by
+              commas (for example: 5, 3, 8, 1, 9). The array size is set from
+              the number of values you type.
+            </li>
+            <li>
+              Click <b>Setup</b> to update the array and get ready for sorting.
+            </li>
+            <li>
+              Click <b>Next</b> to see each step of the merge sort process. The
+              array will be split and merged step by step.
+            </li>
+            <li>
+              Watch the <b>Observations</b> box for comments explaining what is
+              happening at each step.
+            </li>
+            <li>
+              Click <b>Reset</b> to start over with a new or the same array.
+            </li>
+            <li>On a small screen, swipe the arrays sideways to see them all.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="allInput">
+        <form id="ssperform" style="display: none">
+          <p>
+            <input id="run" type="button" name="run" />
+            <input id="reset" type="button" name="reset" />
+          </p>
+        </form>
+        <label id="arraysizeLabel" for="arraysize">Array size (for a random array):</label>
+        <select id="arraysize"></select>
+        <label id="arrayValuesLabel" for="arrayValues">Array values:</label>
+        <input
+          size="25"
+          name="arrayValues"
+          id="arrayValues"
+          class="text-box"
+          placeholder="Array Values"
+          type="text"
+        />
+        <br />
+        <button type="button" class="button-input" id="setup">Setup</button>
+        <button type="button" class="button-input" id="resetArt">Reset</button>
+        <button type="button" class="button-input" id="next">Next</button>
+      </div>
+
+      <div class="comment-box">
+        <b>Observations</b>
+        <p id="ins"></p>
+      </div>
+
+      <div class="avcontainer">
+        <!--<span class="jsavcounter"></span>-->
+        <div style="display: none" class="jsavcontrols"></div>
+      </div>
+      <!--avcontainer-->
+    </div>
+    <!--container-->
+
+    <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+    <script src="static/lib/JSAV/lib/jquery.transit.js"></script>
+    <script src="static/lib/JSAV/build/JSAV-min.js"></script>
+    <script src="static/lib/ODSA/odsaUtils-min.js"></script>
+    <script src="static/lib/ODSA/odsaAV-min.js"></script>
+    <script src="js/mergesortDemo.js"></script>
+
+    <script src="../../assets/js/instruction-box.js"></script>
+    <script>
+      function handlers() {
+        $("#setup").click(function () {
+          // Only whole numbers from 0 to 999 (an empty box gives random values)
+          var text = $("#arrayValues").val().trim();
+          if (text !== "" && !/^\d{1,3}(\s*,\s*\d{1,3})*$/.test(text)) {
+            displayComment(
+              "Please enter whole numbers from 0 to 999, separated by commas " +
+                "(for example: 5, 3, 8, 1). Negative numbers and decimals are not allowed."
+            );
+            return;
+          }
+          var count = text === "" ? 0 : text.split(",").length;
+          if (text !== "" && (count < 5 || count > 12)) {
+            displayComment(
+              "Please enter between 5 and 12 values (you entered " + count + "). " +
+                "The array size is set from the number of values you type."
+            );
+            return;
+          }
+          clearMergeSortComments();
+          $("#run").click();
+        });
+        $("#next").click(function () {
+          // The observation for each step is shown by mergesortDemo.js
+          $(".jsavforward").click();
+        });
+        $("#resetArt").click(function () {
+          $("#reset").click();
+          clearMergeSortComments();
+        });
+
+        $("#setup").click();
+      }
+    </script>
+  <script src="../../assets/js/iframeResize.js"></script>
+        
+        </body>
+</html>
