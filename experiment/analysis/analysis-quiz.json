@@ -38,16 +38,16 @@
     {
       "question": "3. In merge sort, what is the time complexity of finding the midpoint of the current subarray to determine where it should be divided?",
       "answers": {
-        "a": "O(1)",
+        "a": "O(N log N)",
         "b": "O(N)",
-        "c": "O(N log N)",
+        "c": "O(1)",
         "d": "O(N^2)"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "c",
       "explanations": {
-        "a": "Correct. Once the boundaries of the current subarray are known, calculating its midpoint requires a constant number of arithmetic operations, so it takes O(1) time.",
+        "a": "Incorrect. O(N log N) describes the overall time complexity of merge sort, not the operation of finding one midpoint.",
         "b": "Incorrect. Finding the midpoint does not require examining every element of the current subarray.",
-        "c": "Incorrect. O(N log N) describes the overall time complexity of merge sort, not the operation of finding one midpoint.",
+        "c": "Correct. Once the boundaries of the current subarray are known, calculating its midpoint requires a constant number of arithmetic operations, so it takes O(1) time.",
         "d": "Incorrect. Finding one midpoint does not require a quadratic number of operations."
       },
       "difficulty": "intermediate"
@@ -62,10 +62,10 @@
       },
       "correctAnswer": "d",
       "explanations": {
-        "a": "Incorrect. Increasing the number of parts created at each level changes how quickly the subproblems reach the base case.",
-        "b": "Incorrect. Under the stated assumption that the same number of parts is used at every level, the number of splitting rounds follows a predictable relationship with the number of parts.",
-        "c": "Correct. Dividing the problem into more parts at each level reduces the number of levels needed to reach the smallest subproblems.",
-        "d": "Incorrect. Increasing the number of parts produced at each level does not increase the number of levels needed to reach the base case."
+        "a": "Incorrect. Subarrays get smaller at each level, so their size cannot be larger than the original N elements.",
+        "b": "Incorrect. Splitting never produces a subarray larger than the original array of N elements.",
+        "c": "Incorrect. The size is halved at every level, so it shrinks by a factor of 2 per level rather than by a factor of i.",
+        "d": "Correct. Each level halves the subarray sizes, so at level i the largest subarray has about N/2^i elements (rounded up)."
       },
       "difficulty": "advanced"
     },
@@ -142,15 +142,15 @@
       "answers": {
         "a": "Only one element is processed at each level.",
         "b": "Every pair of elements is compared with each other.",
-        "c": "The number of subarrays becomes $N^2$ at every level.",
-        "d": "Across all merges at that level, each element is processed a constant number of times."
+        "c": "Across all merges at that level, each element is processed a constant number of times.",
+        "d": "The number of subarrays becomes $N^2$ at every level."
       },
-      "correctAnswer": "d",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. The merge phase processes elements from all subarrays at that level.",
         "b": "Incorrect. Merge sort does not compare every possible pair of elements during a merge.",
-        "c": "Incorrect. The number of subarrays increases as the tree expands, but not quadratically at every level.",
-        "d": "Correct. The subarrays at a level together contain all $N$ elements, and the merging work across that level is therefore $O(N)$."
+        "c": "Correct. The subarrays at a level together contain all $N$ elements, and the merging work across that level is therefore $O(N)$.",
+        "d": "Incorrect. The number of subarrays increases as the tree expands, but not quadratically at every level."
       },
       "difficulty": "advanced"
     }

@@ -39,33 +39,33 @@
       "question": "3. Why is the time complexity of merge sort O(N log N)?",
       "answers": {
         "a": "N for dividing the array and log(N) for the number of division steps.",
-        "b": "N for merging subarrays and log(N) for the number of merge steps.",
+        "b": "N for the number of merge steps and log(N) for merging subarrays.",
         "c": "N for the number of division steps and log(N) for dividing the array.",
-        "d": "N for the number of merge steps and log(N) for merging subarrays."
+        "d": "N for merging subarrays and log(N) for the number of merge steps."
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Dividing the array is fast and does not take much time.",
-        "b": "Correct. Each merge step processes all N elements, and there are about log(N) merge steps.",
+        "b": "Incorrect. Merging takes more time than log(N), and there are fewer than N merge steps.",
         "c": "Incorrect. The number of division steps is not N, and dividing is fast.",
-        "d": "Incorrect. Merging takes more time than log(N), and there are fewer than N merge steps."
+        "d": "Correct. Each merge step processes all N elements, and there are about log(N) merge steps."
       },
       "difficulty": "intermediate"
     },
     {
-      "question": "4. Consider the array: A = [0, -1, 100, 110, 1, 5]. Which of the following shows the correct steps in sorting this array using merge sort?",
+      "question": "4. Consider the array: A = [0, -1, 100, 110, 1, 5]. Which of the following shows the correct steps in sorting this array using merge sort? (When a subarray has an odd number of elements, the left part gets the extra element, as in the simulations.)",
       "answers": {
         "a": "[0, -1, 100, 110, 1, 5] → [0, -1, 100], [110, 1, 5] → [0], [-1, 100], [110], [1, 5] → [0], [-1], [100], [110], [1], [5] → [-1, 0], [100], [1, 110], [5] → [-1, 0, 100], [1, 5, 110] → [-1, 0, 1, 5, 100, 110]",
         "b": "[0, -1, 100, 110, 1, 5] → [0, -1, 100], [110, 1, 5] → [0, -1], [100], [110, 1], [5] → [0], [-1], [100], [110], [1], [5] → [0], [-1, 100], [110], [1, 5] → [-1, 0, 100], [1, 5, 110] → [-1, 0, 1, 5, 100, 110]",
-        "c": "[0, -1, 100, 110, 1, 5] → [0, -1, 100], [110, 1, 5] → [0], [-1, 100], [110], [1, 5] → [0], [-1], [100], [110], [1], [5] → [0], [-1, 100], [110], [1, 5] → [-1, 0, 100], [1, 5, 110] → [-1, 0, 1, 5, 100, 110]",
+        "c": "[0, -1, 100, 110, 1, 5] → [0, -1, 100], [110, 1, 5] → [0, -1], [100], [110, 1], [5] → [0], [-1], [100], [110], [1], [5] → [-1, 0], [100], [1, 110], [5] → [-1, 0, 100], [1, 5, 110] → [-1, 0, 1, 5, 100, 110]",
         "d": "[0, -1, 100, 110, 1, 5] → [0, -1, 100], [110, 1, 5] → [0], [-1, 100], [110, 1], [5] → [0], [-1], [100], [110], [1], [5] → [0], [-1, 100], [1, 110], [5] → [-1, 0, 100], [1, 5, 110] → [-1, 0, 1, 5, 100, 110]"
       },
       "correctAnswer": "c",
       "explanations": {
-        "a": "Incorrect. The merging order is not correct for merge sort.",
-        "b": "Incorrect. The merging order is not correct for merge sort.",
-        "c": "Correct. This sequence shows the correct steps for merge sort on the given array.",
-        "d": "Incorrect. The division and merging order is not correct for merge sort."
+        "a": "Incorrect. These splits give the extra element to the right part, and the merges that follow do not match them: [-1, 0] combines values from two different subarrays.",
+        "b": "Incorrect. The splits are right, but [0] should first be merged with [-1], and [110] with [1]; this option merges different pairs.",
+        "c": "Correct. Each odd-length subarray gives its extra element to the left part; [0] and [-1] merge to [-1, 0], [110] and [1] merge to [1, 110], and the two halves then merge into the sorted array.",
+        "d": "Incorrect. The two halves are split in different ways: [0, -1, 100] gives the extra element to the right part, while [110, 1, 5] gives it to the left part."
       },
       "difficulty": "advanced"
     },
@@ -73,15 +73,15 @@
       "question": "5. When merging two sorted subarrays in ascending order, which element should normally be selected next?",
       "answers": {
         "a": "The larger of the first remaining elements",
-        "b": "The smaller of the first remaining elements",
-        "c": "The element from the longer subarray",
+        "b": "The element from the longer subarray",
+        "c": "The smaller of the first remaining elements",
         "d": "The element from the subarray containing fewer elements"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. Selecting the larger element can place values out of ascending order.",
-        "b": "Correct. Selecting the smaller of the two first remaining elements maintains ascending order in the merged subarray.",
-        "c": "Incorrect. The length of a subarray does not determine which element should be selected.",
+        "b": "Incorrect. The length of a subarray does not determine which element should be selected.",
+        "c": "Correct. Selecting the smaller of the two first remaining elements maintains ascending order in the merged subarray.",
         "d": "Incorrect. The number of remaining elements does not determine which value comes next."
       },
       "difficulty": "beginner"

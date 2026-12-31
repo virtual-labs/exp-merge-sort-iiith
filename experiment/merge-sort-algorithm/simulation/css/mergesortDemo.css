@@ -56,12 +56,13 @@ select {
     padding: 10px;
   }
 
+  /* Buttons share one row, so the arrays stay close to them */
   .button-input {
-    display: block;
-    width: 90%;
-    max-width: 250px;
-    margin: 8px auto;
-    padding: 12px;
+    display: inline-block;
+    width: auto;
+    min-width: 28%;
+    margin: 4px 1%;
+    padding: 10px 12px;
     font-size: 16px;
     border: none;
     border-radius: 5px;
@@ -76,27 +77,35 @@ select {
     min-height: 80px;
   }
 
+  /* The canvas scrolls sideways when a large array needs more room
+     than the screen (its minimum width is set by mergesortDemo.js) */
   .avcontainer {
     overflow-x: auto;
     overflow-y: visible;
-    margin-top: 15px;
-    min-height: 300px;
+    margin-top: 10px;
+    min-height: 0;
     width: 100%;
+    box-sizing: border-box;
     border: 1px solid #ccc;
     background-color: white;
     position: relative;
   }
 
-  /* Scale down the JSAV arrays specifically for mobile */
-  .avcontainer .jsavarray {
-    transform: scale(0.8);
-    transform-origin: top left;
+  #allInput label {
+    display: block;
+    margin-top: 6px;
+  }
+
+  #allInput .text-box {
+    width: 80%;
+    max-width: 250px;
+    margin-bottom: 6px;
   }
 
   select {
     width: 80%;
     max-width: 200px;
-    margin: 10px auto;
+    margin: 4px auto;
     display: block;
   }
 
@@ -113,11 +122,9 @@ select {
   }
 
   .button-input {
-    margin: 5px auto;
+    margin: 4px 1%;
     padding: 8px 12px;
     font-size: 14px;
-    width: 80%;
-    max-width: 200px;
   }
 
   .comment-box {
@@ -128,13 +135,7 @@ select {
   }
 
   .avcontainer {
-    min-height: 200px;
     margin-top: 8px;
-  }
-
-  .avcontainer .jsavarray {
-    transform: scale(0.7);
-    transform-origin: top left;
   }
 
   .instruction-box {

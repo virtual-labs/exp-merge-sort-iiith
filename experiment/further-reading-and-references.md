@@ -11,7 +11,6 @@ You can explore more about Merge Sort Experiment through following resources:
 
 **Quizzes :**
 
-   - [MCQ Quiz for Merge Sort](https://www.sanfoundry.com/quicksort-questions-answers-entrance-exams/)
    - [Combined Quiz for Sorting Algorithms](https://www.geeksforgeeks.org/algorithms-gq/searching-and-sorting-gq/)
    - [Online Quiz and Worksheet](https://study.com/academy/practice/quiz-worksheet-merge-sort-in-java.html)
 

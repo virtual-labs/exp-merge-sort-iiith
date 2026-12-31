@@ -56,16 +56,16 @@
       "question": "4. In merge sort, what represents the \"divide\" step of the divide-and-conquer strategy?",
       "answers": {
         "a": "Combining two sorted subarrays",
-        "b": "Splitting the array into smaller subarrays",
+        "b": "Removing duplicate elements",
         "c": "Comparing every pair of elements",
-        "d": "Removing duplicate elements"
+        "d": "Splitting the array into smaller subarrays"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Combining sorted subarrays belongs to the combine phase.",
-        "b": "Correct. Merge sort divides the original problem by repeatedly splitting the array into smaller subarrays.",
+        "b": "Incorrect. Removing duplicate elements is not a required step in merge sort.",
         "c": "Incorrect. Merge sort does not require comparing every possible pair of elements.",
-        "d": "Incorrect. Removing duplicate elements is not a required step in merge sort."
+        "d": "Correct. Merge sort divides the original problem by repeatedly splitting the array into smaller subarrays."
       },
       "difficulty": "intermediate"
     },
@@ -106,16 +106,16 @@
     {
       "question": "7. If a divide-and-conquer algorithm divides a problem of size $N$ into two subproblems of size approximately $N/2$, what happens to the number of subproblems after each division level?",
       "answers": {
-        "a": "It approximately doubles.",
+        "a": "It becomes zero.",
         "b": "It remains constant.",
-        "c": "It becomes zero.",
+        "c": "It approximately doubles.",
         "d": "It is always reduced by one."
       },
-      "correctAnswer": "a",
+      "correctAnswer": "c",
       "explanations": {
-        "a": "Correct. Dividing each existing subproblem into two creates approximately twice as many subproblems at the next level.",
+        "a": "Incorrect. Division creates smaller subproblems rather than eliminating all subproblems.",
         "b": "Incorrect. The number of subproblems changes when each problem is divided into two.",
-        "c": "Incorrect. Division creates smaller subproblems rather than eliminating all subproblems.",
+        "c": "Correct. Dividing each existing subproblem into two creates approximately twice as many subproblems at the next level.",
         "d": "Incorrect. The number of subproblems is not reduced by one at each level."
       },
       "difficulty": "advanced"
@@ -141,16 +141,16 @@
       "question": "9. Which expression best represents the recurrence for an algorithm that divides a problem of size $N$ into two subproblems of size $N/2$ and performs $O(N)$ work to combine their results?",
       "answers": {
         "a": "$T(N)=T(N-1)+O(1)$",
-        "b": "$T(N)=2T(N/2)+O(N)$",
+        "b": "$T(N)=2T(N-1)+O(N)$",
         "c": "$T(N)=T(N/2)+O(1)$",
-        "d": "$T(N)=2T(N-1)+O(N)$"
+        "d": "$T(N)=2T(N/2)+O(N)$"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. This describes one recursive subproblem whose size decreases by one.",
-        "b": "Correct. Two subproblems of size approximately $N/2$ contribute the recursive terms, while the combination work contributes $O(N)$.",
+        "b": "Incorrect. The recursive subproblems have size approximately $N/2$, not $N-1$.",
         "c": "Incorrect. This recurrence contains only one recursive subproblem and does not represent the stated division.",
-        "d": "Incorrect. The recursive subproblems have size approximately $N/2$, not $N-1$."
+        "d": "Correct. Two subproblems of size approximately $N/2$ contribute the recursive terms, while the combination work contributes $O(N)$."
       },
       "difficulty": "advanced"
     }
